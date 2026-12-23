@@ -1,15 +1,16 @@
 # ServerHub
 
-A Windows desktop app for installing and running Minecraft servers on your own PC.
+A Windows desktop app for installing and running game servers on your own PC: Minecraft Java and Bedrock, Terraria, Valheim and Garry’s Mod.
 
 ## Features
 
-- Official server install for Minecraft Java and Bedrock
+- Official server install for all five games
+- Choose your own server program for Terraria, Valheim and Garry’s Mod, and edit its launch arguments
 - Start, stop and restart, with a live console
 - RAM and Java settings for Java servers
-- Editor for common `server.properties` options
-- Player count and CPU/RAM usage
-- World backup and restore
+- Editor for common `server.properties` options (Minecraft)
+- Player count (Minecraft) and CPU/RAM usage
+- World backup and restore (Minecraft)
 - Rename and delete servers
 
 ## Requirements
@@ -31,12 +32,25 @@ A Windows desktop app for installing and running Minecraft servers on your own P
 3. Click **Prepare Official Installation**.
 4. Go back to the server and click **Start**. Java servers ask you to accept the Minecraft EULA.
 
+## Terraria, Valheim and Garry’s Mod
+
+| Game | Installed from | Commands | Server program |
+|---|---|---|---|
+| Terraria | terraria.org | ServerHub console | `TerrariaServer.exe` |
+| Valheim | SteamCMD | None, runs in its own window | `valheim_server.exe` |
+| Garry’s Mod | SteamCMD | In its own window | `srcds.exe` |
+
+If ServerHub does not know where the program is, it asks you to choose it. Use ServerHub’s **Stop** button so the world has a chance to save. Valheim’s password is in the server’s **Settings**, under the launch arguments.
+
 ## Joining
 
-| Edition | Default port |
+| Server | Default port |
 |---|---|
-| Java | 25565 |
-| Bedrock | 19132 |
+| Minecraft Java | 25565 (TCP) |
+| Minecraft Bedrock | 19132 (UDP) |
+| Terraria | 7777 (TCP) |
+| Valheim | 2456–2457 (UDP) |
+| Garry’s Mod | 27015 (UDP) |
 
 On the same network, connect using the host PC's local IP address. Playing over the internet usually needs port forwarding on your router. Only share your address with people you trust.
 
@@ -48,8 +62,9 @@ On the same network, connect using the host PC's local IP address. Playing over 
 
 ## Limitations
 
-Terraria, Valheim and Garry's Mod can be added to the list, but official install and launching are not supported yet.
+- Player count, backups and the settings editor are for Minecraft only.
+- Valheim and Garry’s Mod output does not appear in the ServerHub console.
 
 ## Disclaimer
 
-ServerHub is not affiliated with or endorsed by Mojang or Microsoft.
+ServerHub is not affiliated with or endorsed by Mojang, Microsoft, Re-Logic, Iron Gate, Facepunch or Valve.
