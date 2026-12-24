@@ -2,6 +2,21 @@
 
 ServerHub is a Windows application for installing and managing game servers.
 
+## Windows Defender Notice
+
+Some antivirus software may flag ServerHub because it downloads,
+extracts, and launches game server files.
+
+This may result in a false positive.
+
+If Windows Defender flags ServerHub:
+1. Check the detection name in Protection History.
+2. Make sure you downloaded ServerHub from the official GitHub releases.
+3. Report suspected false positives for review.
+
+Do not disable antivirus protection or create exclusions
+unless the detection has been investigated and verified.
+
 ## Version 1.3
 
 ### What's included
