@@ -1,70 +1,55 @@
 # ServerHub
 
-A Windows desktop app for installing and running game servers on your own PC: Minecraft Java and Bedrock, Terraria, Valheim and Garry’s Mod.
+ServerHub is a Windows application for installing and managing game servers.
 
-## Features
+## Version 1.3
 
-- Official server install for all five games
-- Choose your own server program for Terraria, Valheim and Garry’s Mod, and edit its launch arguments
-- Start, stop and restart, with a live console
-- RAM and Java settings for Java servers
-- Editor for common `server.properties` options (Minecraft)
-- Player count (Minecraft) and CPU/RAM usage
-- World backup and restore (Minecraft)
-- Rename and delete servers
+### What's included
+
+- **FiveM support** in Create Server and Server Library.
+- **FiveM installation** using the recommended Windows FXServer ZIP from Cfx.re.
+- **Starter configuration** created as `server.cfg`.
+- **Custom server creation** for downloads supplied as ZIP archives or direct files.
+- **Custom startup options** to choose an EXE or BAT file and set launch arguments.
+- **Updated About page** with the version 1.3 changelog.
 
 ## Requirements
 
-- Windows 10 or 11
-- An internet connection to download server software
-- Java, for Minecraft Java servers only (for example from [adoptium.net](https://adoptium.net))
+- Windows
+- Visual Studio 2019 for building the project
+- .NET Framework 4.7.2
 
-## Installation
+No additional NuGet packages are required for the version 1.3 update.
 
-1. Download the ZIP from the **Releases** page, under **Assets**.
-2. Right-click it and choose **Extract All**.
-3. Open `ServerHub.exe`. Windows may warn about an unknown publisher. If you trust the download, choose **More info > Run anyway**.
+## Installation / Updating
 
-## Your first server
+1. Download or clone the ServerHub project.
+2. Open the project in Visual Studio.
+3. If you are updating an existing copy, make a backup of `MainWindow.xaml` and `MainWindow.xaml.cs`.
+4. Replace the existing `MainWindow.xaml` and `MainWindow.xaml.cs` with the updated files.
+5. Keep both files in the existing ServerHub project.
+6. Preserve the namespace and class name `ServerHub.MainWindow`.
+7. Build the project in Visual Studio and check for errors.
 
-1. Click **Create Server**, enter a name and choose a game.
-2. Open the server and click **Install Server Software**.
-3. Click **Prepare Official Installation**.
-4. Go back to the server and click **Start**. Java servers ask you to accept the Minecraft EULA.
+## Setting up a FiveM server
 
-## Terraria, Valheim and Garry’s Mod
+1. Create a FiveM server through Create Server or Server Library.
+2. ServerHub downloads and extracts the recommended Windows FXServer package from Cfx.re.
+3. Open the `server-data` folder.
+4. Edit `server.cfg` and add your own Cfx.re license key.
+5. Save the configuration before starting the server.
 
-| Game | Installed from | Commands | Server program |
-|---|---|---|---|
-| Terraria | terraria.org | ServerHub console | `TerrariaServer.exe` |
-| Valheim | SteamCMD | None, runs in its own window | `valheim_server.exe` |
-| Garry’s Mod | SteamCMD | In its own window | `srcds.exe` |
+**Important:** You must provide your own Cfx.re license key. ServerHub does not provide one.
 
-If ServerHub does not know where the program is, it asks you to choose it. Use ServerHub’s **Stop** button so the world has a chance to save. Valheim’s password is in the server’s **Settings**, under the launch arguments.
+## Custom servers
 
-## Joining
+Custom server downloads can be provided as either:
 
-| Server | Default port |
-|---|---|
-| Minecraft Java | 25565 (TCP) |
-| Minecraft Bedrock | 19132 (UDP) |
-| Terraria | 7777 (TCP) |
-| Valheim | 2456–2457 (UDP) |
-| Garry’s Mod | 27015 (UDP) |
+- A ZIP archive
+- A direct file download
 
-On the same network, connect using the host PC's local IP address. Playing over the internet usually needs port forwarding on your router. Only share your address with people you trust.
+When configuring a custom server, select the EXE or BAT file used to start it. You can also provide the launch arguments required by that server.
 
-## Where files are stored
+## Project compatibility
 
-- Servers: `Documents\ServerHub\Servers`
-- Backups: `Documents\ServerHub\Backups`
-- Server list: `%AppData%\ServerHub\servers.xml`
-
-## Limitations
-
-- Player count, backups and the settings editor are for Minecraft only.
-- Valheim and Garry’s Mod output does not appear in the ServerHub console.
-
-## Disclaimer
-
-ServerHub is not affiliated with or endorsed by Mojang, Microsoft, Re-Logic, Iron Gate, Facepunch or Valve.
+The version 1.3 update is designed to work with the existing ServerHub project on **.NET Framework 4.7.2**. It does not require new NuGet packages.
